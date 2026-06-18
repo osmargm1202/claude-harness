@@ -1,0 +1,50 @@
+{
+  "name": "claude-harness",
+  "description": "Session awareness, banner, and desktop notifications for Claude Code. Injects OS/git/container context at startup and sends desktop alerts when done or awaiting input.",
+  "version": "0.1.0",
+  "author": {
+    "name": "osmar",
+    "url": "https://github.com/osmargm1202"
+  },
+  "homepage": "https://github.com/osmargm1202/claude-harness",
+  "repository": "https://github.com/osmargm1202/claude-harness",
+  "license": "MIT",
+  "keywords": ["awareness", "banner", "notify", "session", "system", "wsl", "linux", "macos", "windows", "cross-platform"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/src/session-start.js\"",
+            "timeout": 15,
+            "statusMessage": "Loading session context..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/src/stop.js\"",
+            "timeout": 5,
+            "statusMessage": "Sending done notification..."
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/src/notification.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
