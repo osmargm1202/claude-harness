@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "osmargm1202",
+  "description": "Claude Code harness plugin — session awareness, banner, and desktop notifications.",
+  "owner": {
+    "name": "osmar",
+    "url": "https://github.com/osmargm1202"
+  },
+  "plugins": [
+    {
+      "name": "claude-harness",
+      "description": "Session awareness (OS/git/container), banner (project/time), and desktop notifications (done/input) in one plugin.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
