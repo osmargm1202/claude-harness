@@ -1,0 +1,15 @@
+{
+  "name": "claude-harness",
+  "version": "0.1.0",
+  "description": "Claude Code plugin: session awareness, banner, and desktop notifications in one.",
+  "type": "module",
+  "license": "MIT",
+  "author": "osmar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osmargm1202/claude-harness.git"
+  },
+  "keywords": ["claude-code", "claude", "anthropic", "awareness", "notify", "banner", "hook", "plugin", "cross-platform"],
+  "files": ["src", "README.md"],
+  "engines": { "node": ">=18" }
+}
